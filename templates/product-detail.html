@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Checkout for product: {{product.name}}</h1>
+<div class="product-container">
+    <div class="products">
+        <img class="img" src="{{product.image}}" alt="">
+        <p>{{product.name}}</p>
+        <p>Price: $ {{product.price}}</p>
+        <p>Description: {{product.description}}</p>
+        <a href="{% url 'add_product_to_cart' product.id %}"><button class="button">Add to cart</button></a>
+    </div>  
+</div>
+
+{% endblock content %}

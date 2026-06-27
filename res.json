@@ -1,0 +1,108 @@
+{
+    "id": "1KN25678DY502001A",
+    "status": "COMPLETED",
+    "payment_source": {
+        "paypal": {
+            "email_address": "sb-3so3020154368@business.example.com",
+            "account_id": "MNYFHL744SUGJ",
+            "account_status": "VERIFIED",
+            "name": {
+                "given_name": "John",
+                "surname": "Doe"
+            },
+            "business_name": "Test Store",
+            "address": {
+                "country_code": "US"
+            }
+        }
+    },
+    "purchase_units": [
+        {
+            "reference_id": "152eca1f-d45f-48b3-b101-5ec7ecc9b864",
+            "shipping": {
+                "name": {
+                    "full_name": "John Doe"
+                },
+                "address": {
+                    "address_line_1": "1 Main St",
+                    "admin_area_2": "San Jose",
+                    "admin_area_1": "CA",
+                    "postal_code": "95131",
+                    "country_code": "US"
+                }
+            },
+            "payments": {
+                "captures": [
+                    {
+                        "id": "0SP322574D625063F",
+                        "status": "COMPLETED",
+                        "amount": {
+                            "currency_code": "USD",
+                            "value": "2550.00"
+                        },
+                        "final_capture": true,
+                        "seller_protection": {
+                            "status": "ELIGIBLE",
+                            "dispute_categories": [
+                                "ITEM_NOT_RECEIVED",
+                                "UNAUTHORIZED_TRANSACTION"
+                            ]
+                        },
+                        "seller_receivable_breakdown": {
+                            "gross_amount": {
+                                "currency_code": "USD",
+                                "value": "2550.00"
+                            },
+                            "paypal_fee": {
+                                "currency_code": "USD",
+                                "value": "89.49"
+                            },
+                            "net_amount": {
+                                "currency_code": "USD",
+                                "value": "2460.51"
+                            }
+                        },
+                        "custom_id": "1",
+                        "links": [
+                            {
+                                "href": "https://api.sandbox.paypal.com/v2/payments/captures/0SP322574D625063F",
+                                "rel": "self",
+                                "method": "GET"
+                            },
+                            {
+                                "href": "https://api.sandbox.paypal.com/v2/payments/captures/0SP322574D625063F/refund",
+                                "rel": "refund",
+                                "method": "POST"
+                            },
+                            {
+                                "href": "https://api.sandbox.paypal.com/v2/checkout/orders/1KN25678DY502001A",
+                                "rel": "up",
+                                "method": "GET"
+                            }
+                        ],
+                        "create_time": "2026-06-25T19:59:17Z",
+                        "update_time": "2026-06-25T19:59:17Z"
+                    }
+                ]
+            }
+        }
+    ],
+    "payer": {
+        "name": {
+            "given_name": "John",
+            "surname": "Doe"
+        },
+        "email_address": "sb-3so3020154368@business.example.com",
+        "payer_id": "MNYFHL744SUGJ",
+        "address": {
+            "country_code": "US"
+        }
+    },
+    "links": [
+        {
+            "href": "https://api.sandbox.paypal.com/v2/checkout/orders/1KN25678DY502001A",
+            "rel": "self",
+            "method": "GET"
+        }
+    ]
+}

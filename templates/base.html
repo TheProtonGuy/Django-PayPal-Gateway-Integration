@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <h2>Proton Store</h2>
+            <a href="{% url 'products' %}"><li>Products</li></a>
+            <a href="{% url 'cart' %}"><li>Cart</li></a>
+            <a href="{% url 'transactions' %}"><li>Transactions</li></a>
+        </ul>
+    </nav>
+    {% if messages %}
+        {% for message in messages %}
+            <center>
+                <p 
+                    style="
+                    font-weight: bold;
+                    {% if message.tags == 'error' %}
+                        color:firebrick;
+                    {% else %}
+                        color: #28a745;
+                    {% endif %}
+                    "
+                >
+                    {{message}}
+                </p>
+        </center>
+        {% endfor %}
+    {% endif %} 
+    {% block content %}
+    
+    {% endblock content %}
+    <style>
+        body {
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        nav ul li {
+            list-style: none;
+        }
+
+        .product-container {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: 100vh;
+        }
+        .img {
+            width: 40%;
+            border-radius: 50px;
+        }
+        .button {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: dodgerblue;
+            color: white;
+            border: none;
+            margin: 15px;
+        }
+        .button-danger {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: firebrick;
+            color: white;
+            border: none;
+            margin: 15px;
+        }
+    </style>
+</body>
+</html>

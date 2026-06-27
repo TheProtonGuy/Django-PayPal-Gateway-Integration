@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<script src="https://www.paypal.com/sdk/js?client-id={{paypal_client_id}}&currency=USD"></script>
+
+<h1>Cart</h1>
+<div class="product-container">
+    {% for product in cart.products.all %}
+        <div class="products">
+            <a href="{% url 'product_detail' product.id %}">
+                <img class="img" src="{{product.image}}" alt="">
+            </a><br>
+            <a href="{% url 'product_detail' product.id %}">{{product.name}}</a>
+            <p>$ {{product.price}}</p>
+            <button onclick="window.location.href= '{% url 'remove_item_from_cart' %}?product_id={{product.id}}' " class="button-danger">Remove item</button>
+        </div>
+    {% endfor %}
+</div>
+<center>
+    <div id="paypal-button-container"></div>
+    <button onclick="window.location.href= '{% url 'remove_item_from_cart' %}?product_id=all' " class="button-danger">Clear Cart</button>
+</center>
+
+{% csrf_token %}
+
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    paypal.Buttons({
+        style: {
+            shape: "rect",
+            layout: "vertical",
+            color: "gold",
+            label: "paypal",
+        },
+
+        async createOrder() {
+            const response = await fetch("{% url 'create_paypal_order' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCookie("csrftoken")
+                },
+                body: JSON.stringify({
+                    cart_id: '{{cart.id}}',
+                })
+            });
+
+            const order = await response.json();
+            console.log(`order id: ${order.id}`)
+            
+            return order.id;
+        },
+
+        async onApprove(data) {
+            // Capture the funds from the transaction.
+            const response = await fetch("{% url 'capture_paypal_order' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCookie("csrftoken")
+            },
+            body: JSON.stringify({
+                order_id: data.orderID
+            })
+            })
+
+            const captureData = await response.json();
+            if (captureData.success) {
+                window.location.href = captureData.redirect_url;
+            } else {
+                alert(captureData.message)
+            }
+        }
+
+    }).render('#paypal-button-container');
+</script>
+
+{% endblock content %}
